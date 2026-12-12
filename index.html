@@ -107,11 +107,11 @@
     function renderCourses(){
       $('courseList').innerHTML='';
       lessons.forEach((lesson,index)=>{
-        const card=document.createElement('button');card.type='button';card.className='course';card.disabled=!demoUnlocked;
+        const card=document.createElement('button');card.type='button';card.className='course';card.disabled=false;
         const num=document.createElement('span');num.className='course-number';num.textContent=`LEVEL ${String(index+1).padStart(2,'0')}`;
         const title=document.createElement('strong');title.textContent=lesson[language];
         const desc=document.createElement('small');desc.textContent=language==='ru'?lesson.descRu:lesson.descUz;
-        card.append(num,title,desc);card.addEventListener('click',()=>openLesson(index));$('courseList').append(card);
+        card.append(num,title,desc);$('courseList').append(card);
       });
     }
     function renderLanguage(){
@@ -132,7 +132,7 @@
       $('nextLessonButton').textContent=ru?'СЛЕДУЮЩИЙ УРОК':'KEYINGI DARS';
       renderCourses();if($('lessonPage').classList.contains('active'))renderLesson();
     }
-    function openLesson(index){if(!demoUnlocked)return;currentLesson=index;renderLesson();showPage('lessonPage');}
+    function openLesson(index){if(!Number.isInteger(index)||index<0||index>=lessons.length)return;currentLesson=index;renderLesson();showPage('lessonPage');}
     function renderLesson(){
       const lesson=lessons[currentLesson];$('lessonTitle').textContent=`${language==='ru'?'Урок':'Dars'} ${currentLesson+1}. ${lesson[language]}`;
       const blocks=language==='ru'?lesson.bodyRu:lesson.bodyUz;$('lessonContent').innerHTML='';
@@ -145,6 +145,7 @@
     $('backCoursesButton').addEventListener('click',()=>showPage('coursesPage'));
     $('adminButton').addEventListener('click',()=>window.open('https://t.me/ozbesum','_blank','noopener,noreferrer'));
     $('demoAccessButton').addEventListener('click',()=>{demoUnlocked=true;renderLanguage();});
+    $('courseList').addEventListener('click',event=>{const card=event.target.closest('button.course');if(!card)return;const cards=[...$('courseList').querySelectorAll('button.course')];const index=cards.indexOf(card);if(index>=0)openLesson(index);});
     $('previousLessonButton').addEventListener('click',()=>{if(currentLesson>0){currentLesson--;renderLesson();window.scrollTo({top:0,behavior:'smooth'});}});
     $('nextLessonButton').addEventListener('click',()=>{if(currentLesson<lessons.length-1){currentLesson++;renderLesson();window.scrollTo({top:0,behavior:'smooth'});}else showPage('coursesPage');});
     renderLanguage();
