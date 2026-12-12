@@ -143,7 +143,7 @@
     $('lessonsButton').addEventListener('click',()=>showPage('coursesPage'));
     $('backHomeButton').addEventListener('click',()=>showPage('homePage'));
     $('backCoursesButton').addEventListener('click',()=>showPage('coursesPage'));
-    $('adminButton').addEventListener('click',()=>window.open('https://t.me/ozbesum','_blank','noopener,noreferrer'));
+    $('adminButton').addEventListener('click',()=>window.open('https://t.me/monarx_invest','_blank','noopener,noreferrer'));
     $('demoAccessButton').addEventListener('click',()=>{demoUnlocked=true;renderLanguage();});
     $('courseList').addEventListener('click',event=>{const card=event.target.closest('button.course');if(!card)return;const cards=[...$('courseList').querySelectorAll('button.course')];const index=cards.indexOf(card);if(index>=0)openLesson(index);});
     $('previousLessonButton').addEventListener('click',()=>{if(currentLesson>0){currentLesson--;renderLesson();window.scrollTo({top:0,behavior:'smooth'});}});
