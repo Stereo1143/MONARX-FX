@@ -93,6 +93,48 @@
       font-size: 13px;
       font-weight: normal;
     }
+    .course-section {
+  margin-top: 65px;
+  text-align: left;
+}
+
+.course-section h2 {
+  color: #d6b66f;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.course-intro {
+  color: #9297a1;
+  font-size: 13px;
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+
+.course {
+  background: #13161d;
+  border: 1px solid #252a33;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 10px;
+}
+
+.course-number {
+  color: #d6b66f;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.course h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.course p {
+  color: #9297a1;
+  font-size: 12px;
+  line-height: 1.5;
+}
   </style>
 </head>
 
@@ -115,6 +157,73 @@
     <button class="secondary" id="adminButton">
       СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ
     </button>
+    
+<section class="course-section" id="courses">
+  <h2>ПРОГРАММА MONARX FX</h2>
+  <p class="course-intro">
+    10 последовательных уровней. От основ до профессионального понимания рынка.
+  </p>
+
+  <div class="course">
+    <div class="course-number">LEVEL 01</div>
+    <h3>Основы финансовых рынков</h3>
+    <p>Что такое рынок, Forex, валютные пары и основные понятия.</p>
+  </div>
+
+  <div class="course">
+    <div class="course-number">LEVEL 02</div>
+    <h3>Свечи и графики</h3>
+    <p>Японские свечи, таймфреймы и чтение ценового графика.</p>
+  </div>
+
+  <div class="course">
+    <div class="course-number">LEVEL 03</div>
+    <h3>Технический анализ</h3>
+    <p>Тренды, уровни поддержки, сопротивления и структура рынка.</p>
+  </div>
+
+  <div class="course">
+    <div class="course-number">LEVEL 04</div>
+    <h3>Индикаторы</h3>
+    <p>RSI, MACD, VWAP и способы интерпретации их сигналов.</p>
+  </div>
+
+  <div class="course">
+    <div class="course-number">LEVEL 05</div>
+    <h3>Smart Money Concepts</h3>
+    <p>BOS, CHoCH, FVG, Order Blocks и теория ликвидности.</p>
+  </div>
+
+  <div class="course">
+    <div class="course-number">LEVEL 06</div>
+    <h3>Торговые сессии</h3>
+    <p>Азиатская, Лондонская и Нью-Йоркская сессии.</p>
+  </div>
+
+  <div class="course">
+    <div class="course-number">LEVEL 07</div>
+    <h3>Объём и рыночная структура</h3>
+    <p>Объём торгов, импульсы и рыночные движения.</p>
+  </div>
+
+  <div class="course">
+    <div class="course-number">LEVEL 08</div>
+    <h3>Управление рисками</h3>
+    <p>Риск, доходность, просадки и сохранение капитала.</p>
+  </div>
+
+  <div class="course">
+    <div class="course-number">LEVEL 09</div>
+    <h3>Психология и дисциплина</h3>
+    <p>Эмоции, последовательность и анализ собственных решений.</p>
+  </div>
+
+  <div class="course">
+    <div class="course-number">LEVEL 10</div>
+    <h3>Практический анализ</h3>
+    <p>Разбор учебных рыночных ситуаций и итоговый тест.</p>
+  </div>
+</section>
   </main>
 
   <footer>
@@ -123,37 +232,86 @@
   </footer>
 
   <script>
-    let currentLanguage = "ru";
+   
+let currentLanguage = "ru";
 
-    const translations = {
-      ru: {
-        description: "Обучение, аналитика и развитие. Твой путь к новым знаниям начинается здесь.",
-        lessons: "ПЕРЕЙТИ К УРОКАМ",
-        admin: "СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ"
-      },
-      uz: {
-        description: "Ta'lim, tahlil va rivojlanish. Yangi bilimlar sari yo'lingiz shu yerdan boshlanadi.",
-        lessons: "DARSLARGA O'TISH",
-        admin: "ADMIN BILAN BOG'LANISH"
-      }
-    };
+const translations = {
+  ru: {
+    description: "Обучение, аналитика и развитие. Твой путь к новым знаниям начинается здесь.",
+    lessons: "ПРОГРАММА ОБУЧЕНИЯ",
+    admin: "СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ",
+    title: "ПРОГРАММА MONARX FX",
+    intro: "10 последовательных уровней обучения.",
+    courses: [
+      ["Основы финансовых рынков", "Forex, валютные пары и основные понятия."],
+      ["Свечи и графики", "Японские свечи, таймфреймы и графики."],
+      ["Технический анализ", "Тренды, поддержка и сопротивление."],
+      ["Индикаторы", "RSI, MACD, VWAP и их интерпретация."],
+      ["Smart Money Concepts", "BOS, CHoCH, FVG и Order Blocks."],
+      ["Торговые сессии", "Азиатская, Лондонская и Нью-Йоркская сессии."],
+      ["Объём и структура рынка", "Объём торгов и рыночные движения."],
+      ["Управление рисками", "Риски, просадки и сохранение капитала."],
+      ["Психология и дисциплина", "Эмоции и последовательность решений."],
+      ["Практический анализ", "Учебные ситуации и итоговый тест."]
+    ]
+  },
 
-    document.getElementById("languageButton").onclick = () => {
-      currentLanguage = currentLanguage === "ru" ? "uz" : "ru";
+  uz: {
+    description: "Ta'lim, tahlil va rivojlanish. Yangi bilimlar sari yo'lingiz shu yerdan boshlanadi.",
+    lessons: "TA'LIM DASTURI",
+    admin: "ADMIN BILAN BOG'LANISH",
+    title: "MONARX FX DASTURI",
+    intro: "10 bosqichli ta'lim dasturi.",
+    courses: [
+      ["Moliyaviy bozor asoslari", "Forex, valyuta juftliklari va asosiy tushunchalar."],
+      ["Shamlar va grafiklar", "Yapon shamchalari va vaqt oralig'i."],
+      ["Texnik tahlil", "Trendlar, qo'llab-quvvatlash va qarshilik."],
+      ["Indikatorlar", "RSI, MACD, VWAP va ularning tahlili."],
+      ["Smart Money Concepts", "BOS, CHoCH, FVG va Order Blocks."],
+      ["Savdo sessiyalari", "Osiyo, London va Nyu-York sessiyalari."],
+      ["Hajm va bozor tuzilishi", "Savdo hajmi va bozor harakatlari."],
+      ["Risklarni boshqarish", "Xavflar va kapitalni saqlash."],
+      ["Psixologiya va intizom", "Hissiyotlar va tartibli qarorlar."],
+      ["Amaliy tahlil", "O'quv vaziyatlari va yakuniy test."]
+    ]
+  }
+};
 
-      const text = translations[currentLanguage];
+function renderLanguage() {
+  const t = translations[currentLanguage];
 
-      document.getElementById("description").textContent = text.description;
-      document.getElementById("lessonsButton").textContent = text.lessons;
-      document.getElementById("adminButton").textContent = text.admin;
-    };
+  document.getElementById("description").textContent = t.description;
+  document.getElementById("lessonsButton").textContent = t.lessons;
+  document.getElementById("adminButton").textContent = t.admin;
 
-    document.getElementById("adminButton").onclick = () => {
-      window.open("https://t.me/ozbesum", "_blank");
-    };
+  document.querySelector(".course-section h2").textContent = t.title;
+  document.querySelector(".course-intro").textContent = t.intro;
 
-    document.getElementById("lessonsButton").onclick = () => {
-      alert("Учебные материалы будут добавлены следующим этапом.");
+  document.querySelectorAll(".course").forEach((card, index) => {
+    card.querySelector("h3").textContent = t.courses[index][0];
+    card.querySelector("p").textContent = t.courses[index][1];
+  });
+
+  document.getElementById("languageButton").textContent =
+    currentLanguage === "ru" ? "RU / UZ" : "UZ / RU";
+}
+
+document.getElementById("languageButton").onclick = () => {
+  currentLanguage = currentLanguage === "ru" ? "uz" : "ru";
+  renderLanguage();
+};
+
+document.getElementById("adminButton").onclick = () => {
+  window.open("https://t.me/ozbesum", "_blank");
+};
+
+document.getElementById("lessonsButton").onclick = () => {
+  document.getElementById("courses").scrollIntoView({
+    behavior: "smooth"
+  });
+};
+
+renderLanguage();
     };
   </script>
 
