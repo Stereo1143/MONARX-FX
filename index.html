@@ -402,6 +402,48 @@ function renderLanguage() {
 document.getElementById("languageButton").onclick = () => {
   currentLanguage = currentLanguage === "ru" ? "uz" : "ru";
   renderLanguage();
+  const lessonModal = document.getElementById("lessonModal");
+const lessonTitle = document.getElementById("lessonTitle");
+const lessonText = document.getElementById("lessonText");
+
+const firstLesson = document.querySelector(".course");
+
+if (firstLesson) {
+  firstLesson.style.cursor = "pointer";
+
+  firstLesson.onclick = () => {
+    lessonTitle.textContent = "Урок 1. Основы финансовых рынков";
+
+    lessonText.innerHTML = `
+      <h3>Что такое финансовый рынок?</h3>
+      <p>Финансовый рынок — это система, в которой участники покупают и продают финансовые активы.</p>
+
+      <h3>Основные понятия</h3>
+      <p><b>Валюта:</b> денежная единица страны.</p>
+      <p><b>Актив:</b> инструмент, стоимость которого может меняться.</p>
+      <p><b>Цена:</b> стоимость актива в определённый момент.</p>
+
+      <h3>Главная мысль</h3>
+      <p>Рынок может двигаться вверх, вниз или оставаться в диапазоне. Изучение графиков помогает понять эти движения, но не позволяет точно предсказать будущее.</p>
+    `;
+
+    lessonModal.style.display = "block";
+  };
+}
+
+document.getElementById("closeLesson").onclick = () => {
+  lessonModal.style.display = "none";
+};
+
+document.getElementById("finishLesson").onclick = () => {
+  lessonModal.style.display = "none";
+};
+
+lessonModal.onclick = (event) => {
+  if (event.target === lessonModal) {
+    lessonModal.style.display = "none";
+  }
+};
 };
 
 document.getElementById("adminButton").onclick = () => {
