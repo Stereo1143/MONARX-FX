@@ -135,6 +135,57 @@
   font-size: 12px;
   line-height: 1.5;
 }
+    .lesson-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.88);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.lesson-content {
+  position: relative;
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 35px;
+  background: #151515;
+  border: 1px solid #b89545;
+  border-radius: 14px;
+  color: #ffffff;
+}
+
+.lesson-content h2 {
+  color: #d6b45c;
+  margin-bottom: 20px;
+}
+
+.lesson-content p {
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.close-lesson {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#finishLesson {
+  margin-top: 25px;
+  padding: 14px 22px;
+  background: #c6a34d;
+  color: #111;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
   </style>
 </head>
 
@@ -225,9 +276,21 @@
   </div>
 </section>
   </main>
+<div id="lessonModal" class="lesson-modal">
+  <div class="lesson-content">
+    <button id="closeLesson" class="close-lesson">✕</button>
 
+    <h2 id="lessonTitle">Урок 1</h2>
+
+    <div id="lessonText">
+      Добро пожаловать в MONARX FX!
+    </div>
+
+    <button id="finishLesson">ЗАВЕРШИТЬ УРОК</button>
+  </div>
+</div>
   <footer>
-    <strong>O'zbek O'zbekov</strong>
+    <strong>Ozbek Ozbekov</strong>
     MONARX FX © 2026
   </footer>
 
@@ -259,6 +322,46 @@ const translations = {
   uz: {
     description: "Ta'lim, tahlil va rivojlanish. Yangi bilimlar sari yo'lingiz shu yerdan boshlanadi.",
     lessons: "TA'LIM DASTURI",
+    admin: "ADMIN BILAN BOG'LANISH",
+    title: "MONARX FX DASTURI",
+    intro: "10 bosqichli ta'lim dasturi.",
+    courses: [
+      ["Moliyaviy bozor asoslari", "Forex, valyuta juftliklari va asosiy tushunchalar."],
+      ["Shamlar va grafiklar", "Yapon shamchalari va vaqt oralig'i."],
+      ["Texnik tahlil", "Trendlar, qo'llab-quvvatlash va qarshilik."],
+      ["Indikatorlar", "RSI, MACD, VWAP va ularning tahlili."],
+      ["Smart Money Concepts", "BOS, CHoCH, FVG va Order Blocks."],
+      ["Savdo sessiyalari", "Osiyo, London va Nyu-York sessiyalari."],
+      ["Hajm va bozor tuzilishi", "Savdo hajmi va bozor harakatlari."],
+      ["Risklarni boshqarish", "Xavflar va kapitalni saqlash."],
+      ["Psixologiya va intizom", "Hissiyotlar va tartibli qarorlar."],
+      ["Amaliy tahlil", "O'quv vaziyatlari va
+let currentLanguage = "ru";
+
+const translations = {
+  ru: {
+    description: "Обучение, аналитика и развитие. Твой путь к новым знаниям начинается здесь.",
+    lessons: "ПЕРЕЙТИ К УРОКАМ",
+    admin: "СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ",
+    title: "ПРОГРАММА MONARX FX",
+    intro: "10 последовательных уровней обучения.",
+    courses: [
+      ["Основы финансовых рынков", "Forex, валютные пары и основные понятия."],
+      ["Свечи и графики", "Японские свечи, таймфреймы и графики."],
+      ["Технический анализ", "Тренды, поддержка и сопротивление."],
+      ["Индикаторы", "RSI, MACD, VWAP и их интерпретация."],
+      ["Smart Money Concepts", "BOS, CHoCH, FVG и Order Blocks."],
+      ["Торговые сессии", "Азиатская, Лондонская и Нью-Йоркская сессии."],
+      ["Объём и структура рынка", "Объём торгов и рыночные движения."],
+      ["Управление рисками", "Риски, просадки и сохранение капитала."],
+      ["Психология и дисциплина", "Эмоции и последовательность решений."],
+      ["Практический анализ", "Учебные ситуации и итоговый тест."]
+    ]
+  },
+
+  uz: {
+    description: "Ta'lim, tahlil va rivojlanish. Yangi bilimlar sari yo'lingiz shu yerdan boshlanadi.",
+    lessons: "DARSLARGA O'TISH",
     admin: "ADMIN BILAN BOG'LANISH",
     title: "MONARX FX DASTURI",
     intro: "10 bosqichli ta'lim dasturi.",
@@ -312,7 +415,7 @@ document.getElementById("lessonsButton").onclick = () => {
 };
 
 renderLanguage();
-    };
+
   </script>
 
 </body>
