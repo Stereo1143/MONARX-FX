@@ -39,6 +39,13 @@
     .lesson-box p,.lesson-box li{color:#c5cad2;font-size:14px;line-height:1.8;margin-bottom:10px}
     .lesson-box ul{padding-left:20px}
     .lesson-actions{display:flex;gap:10px;margin-top:20px}
+    .lesson-videos{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+    .lesson-videos h3{color:var(--gold);font-size:16px;margin:0 0 8px}
+    .lesson-videos .video-note{color:var(--muted);font-size:12px;line-height:1.6;margin-bottom:16px}
+    .video-card{margin-top:14px;padding:14px;background:#0e1219;border:1px solid var(--line);border-radius:9px}
+    .video-card h4{font-size:13px;color:#eee;margin-bottom:10px;font-weight:600}
+    .video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:7px;background:#080a0e}
+    .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .lesson-actions button{flex:1}
     footer{padding:24px;text-align:center;border-top:1px solid #20242c;color:#777e89;font-size:12px}
     footer strong{display:block;color:var(--gold);font-weight:normal;margin-bottom:6px;font-size:13px}
@@ -137,13 +144,26 @@
       const lesson=lessons[currentLesson];$('lessonTitle').textContent=`${language==='ru'?'Урок':'Dars'} ${currentLesson+1}. ${lesson[language]}`;
       const blocks=language==='ru'?lesson.bodyRu:lesson.bodyUz;$('lessonContent').innerHTML='';
       blocks.forEach(([heading,body])=>{const h=document.createElement('h3');h.textContent=heading;const p=document.createElement('p');p.textContent=body;$('lessonContent').append(h,p);});
+      if(currentLesson===0){
+        const videos=document.createElement('section');videos.className='lesson-videos';
+        const heading=document.createElement('h3');heading.textContent=language==='ru'?'Видеоматериалы к уроку':'Dars uchun videolar';
+        const note=document.createElement('p');note.className='video-note';note.textContent=language==='ru'?'Дополнительные вводные материалы. Видео помогают разобраться в базовых финансовых понятиях и не являются рекомендацией к инвестициям или торговле.':'Qo‘shimcha boshlang‘ich materiallar. Videolar asosiy moliyaviy tushunchalarni o‘rganishga yordam beradi, investitsiya yoki savdo bo‘yicha tavsiya emas.';
+        videos.append(heading,note);
+        const videoId=language==='ru'?'jNfa0MX24jU':'RzbJu2_GZkk';
+        const videoTitle=language==='ru'?'Что такое валюта':'Shaxsiy moliya tushunchasi | 1-dars';
+        const card=document.createElement('div');card.className='video-card';
+        const title=document.createElement('h4');title.textContent=videoTitle;
+        const frame=document.createElement('div');frame.className='video-frame';
+        const iframe=document.createElement('iframe');iframe.src='https://www.youtube-nocookie.com/embed/'+videoId;iframe.title=videoTitle;iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;
+        frame.append(iframe);card.append(title,frame);videos.append(card);$('lessonContent').append(videos);
+      }
       $('previousLessonButton').disabled=currentLesson===0;$('nextLessonButton').textContent=currentLesson===lessons.length-1?(language==='ru'?'К СПИСКУ УРОКОВ':'DARSLAR RO‘YXATIGA'):(language==='ru'?'СЛЕДУЮЩИЙ УРОК':'KEYINGI DARS');
     }
     $('languageButton').addEventListener('click',()=>{language=language==='ru'?'uz':'ru';renderLanguage();});
     $('lessonsButton').addEventListener('click',()=>showPage('coursesPage'));
     $('backHomeButton').addEventListener('click',()=>showPage('homePage'));
     $('backCoursesButton').addEventListener('click',()=>showPage('coursesPage'));
-    $('adminButton').addEventListener('click',()=>window.open('https://t.me/monarx_invest','_blank','noopener,noreferrer'));
+    $('adminButton').addEventListener('click',()=>window.open('https://t.me/ozbesum','_blank','noopener,noreferrer'));
     $('demoAccessButton').addEventListener('click',()=>{demoUnlocked=true;renderLanguage();});
     $('courseList').addEventListener('click',event=>{const card=event.target.closest('button.course');if(!card)return;const cards=[...$('courseList').querySelectorAll('button.course')];const index=cards.indexOf(card);if(index>=0)openLesson(index);});
     $('previousLessonButton').addEventListener('click',()=>{if(currentLesson>0){currentLesson--;renderLesson();window.scrollTo({top:0,behavior:'smooth'});}});
