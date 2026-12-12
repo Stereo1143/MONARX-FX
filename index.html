@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,427 +5,147 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d11">
   <title>MONARX FX</title>
-
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      min-height: 100vh;
-      background: #0b0d11;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-    }
-
-    main {
-      width: 90%;
-      max-width: 430px;
-      margin: auto;
-      padding: 70px 0;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 38px;
-      letter-spacing: 3px;
-      color: #d6b66f;
-    }
-
-    .subtitle {
-      color: #9297a1;
-      margin-top: 18px;
-      margin-bottom: 38px;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    button {
-      width: 100%;
-      padding: 16px;
-      margin-top: 12px;
-      border-radius: 7px;
-      border: 1px solid #d6b66f;
-      background: #d6b66f;
-      color: #111;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button.secondary {
-      background: transparent;
-      color: #d6b66f;
-    }
-
-    button:hover {
-      opacity: .85;
-    }
-
-    .language {
-      position: absolute;
-      top: 22px;
-      right: 22px;
-      background: transparent;
-      border: 1px solid #343434;
-      color: white;
-      width: auto;
-      padding: 9px 14px;
-    }
-
-    footer {
-      padding: 25px;
-      text-align: center;
-      border-top: 1px solid #20242c;
-      color: #777e89;
-      font-size: 12px;
-    }
-
-    footer strong {
-      display: block;
-      color: #d6b66f;
-      margin-bottom: 6px;
-      font-size: 13px;
-      font-weight: normal;
-    }
-    .course-section {
-  margin-top: 65px;
-  text-align: left;
-}
-
-.course-section h2 {
-  color: #d6b66f;
-  font-size: 23px;
-  margin-bottom: 10px;
-}
-
-.course-intro {
-  color: #9297a1;
-  font-size: 13px;
-  margin-bottom: 22px;
-  line-height: 1.6;
-}
-
-.course {
-  background: #13161d;
-  border: 1px solid #252a33;
-  border-radius: 8px;
-  padding: 18px;
-  margin-bottom: 10px;
-}
-
-.course-number {
-  color: #d6b66f;
-  font-size: 12px;
-  margin-bottom: 8px;
-}
-
-.course h3 {
-  font-size: 15px;
-  margin-bottom: 7px;
-}
-
-.course p {
-  color: #9297a1;
-  font-size: 12px;
-  line-height: 1.5;
-}
-    .lesson-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0, 0, 0, 0.88);
-  padding: 20px;
-  overflow-y: auto;
-}
-
-.lesson-content {
-  position: relative;
-  max-width: 700px;
-  margin: 60px auto;
-  padding: 35px;
-  background: #151515;
-  border: 1px solid #b89545;
-  border-radius: 14px;
-  color: #ffffff;
-}
-
-.lesson-content h2 {
-  color: #d6b45c;
-  margin-bottom: 20px;
-}
-
-.lesson-content p {
-  line-height: 1.8;
-  margin-bottom: 15px;
-}
-
-.close-lesson {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-#finishLesson {
-  margin-top: 25px;
-  padding: 14px 22px;
-  background: #c6a34d;
-  color: #111;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-}
+    :root{--bg:#0b0d11;--panel:#131720;--gold:#d6b66f;--muted:#9297a1;--line:#272d38}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;background:var(--bg);color:#f5f5f5;font-family:Arial,sans-serif;display:flex;flex-direction:column}
+    .topbar{width:min(100% - 36px,980px);margin:0 auto;padding:22px 0;display:flex;justify-content:flex-end}
+    button{font:inherit;cursor:pointer}
+    .language,.back-button{width:auto;padding:10px 15px;border:1px solid var(--line);border-radius:7px;background:transparent;color:#fff}
+    main{width:min(90%,760px);margin:auto;flex:1;padding:55px 0 70px}
+    .page{display:none}.page.active{display:block}
+    #homePage{text-align:center;max-width:500px;margin:0 auto;padding-top:8vh}
+    h1{font-size:clamp(32px,7vw,44px);letter-spacing:4px;color:var(--gold)}
+    .subtitle{color:var(--muted);margin:20px auto 36px;line-height:1.7;font-size:14px;max-width:390px}
+    .primary,.secondary{display:block;width:100%;padding:16px;margin-top:12px;border-radius:7px;font-size:13px;font-weight:bold;letter-spacing:.5px}
+    .primary{border:1px solid var(--gold);background:var(--gold);color:#111}
+    .secondary{border:1px solid var(--gold);background:transparent;color:var(--gold)}
+    button:hover{filter:brightness(1.08)}
+    .small-note{color:#707783;font-size:11px;line-height:1.6;margin-top:20px}
+    .page-heading{color:var(--gold);font-size:25px;margin:20px 0 10px}
+    .course-intro{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:22px}
+    .course-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .course{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:18px;color:#fff;min-height:125px}
+    .course-number{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;margin-bottom:10px}
+    .course strong{display:block;font-size:15px;line-height:1.4;margin-bottom:7px}
+    .course small{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+    .course:disabled{opacity:.55;cursor:not-allowed}
+    .access-panel{margin-top:20px;padding:18px;border:1px solid var(--line);border-radius:9px;background:#10141b}
+    .access-panel p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+    .access-status{font-size:12px;color:var(--gold);margin-top:10px;min-height:16px}
+    .lesson-box{margin-top:20px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+    .lesson-box h2{color:var(--gold);font-size:22px;line-height:1.4;margin-bottom:18px}
+    .lesson-box h3{font-size:16px;margin:20px 0 8px;color:#f0d89f}
+    .lesson-box p,.lesson-box li{color:#c5cad2;font-size:14px;line-height:1.8;margin-bottom:10px}
+    .lesson-box ul{padding-left:20px}
+    .lesson-actions{display:flex;gap:10px;margin-top:20px}
+    .lesson-actions button{flex:1}
+    footer{padding:24px;text-align:center;border-top:1px solid #20242c;color:#777e89;font-size:12px}
+    footer strong{display:block;color:var(--gold);font-weight:normal;margin-bottom:6px;font-size:13px}
+    @media(max-width:600px){main{width:calc(100% - 32px);padding:30px 0 50px}#homePage{padding-top:7vh}.course-list{grid-template-columns:1fr}.course{min-height:unset}.lesson-actions{flex-direction:column}.topbar{width:calc(100% - 32px)}}
   </style>
 </head>
-
 <body>
-
-  <button class="language" id="languageButton">RU / UZ</button>
-
+  <div class="topbar"><button class="language" id="languageButton" type="button">UZ</button></div>
   <main>
-    <h1>MONARX FX</h1>
+    <section id="homePage" class="page active">
+      <h1>MONARX FX</h1>
+      <p class="subtitle" id="description">Обучающая платформа для изучения финансовых рынков. Начни с основ и изучай материал последовательно.</p>
+      <button class="primary" id="lessonsButton" type="button">ПЕРЕЙТИ К УРОКАМ</button>
+      <button class="secondary" id="adminButton" type="button">СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ</button>
+      <p class="small-note" id="homeNote">Учебные материалы предназначены для ознакомления. Это не финансовая рекомендация.</p>
+    </section>
 
-    <p class="subtitle" id="description">
-      Обучение, аналитика и развитие.
-      Твой путь к новым знаниям начинается здесь.
-    </p>
+    <section id="coursesPage" class="page">
+      <button class="back-button" id="backHomeButton" type="button">← <span id="backText">НА ГЛАВНУЮ</span></button>
+      <h2 class="page-heading" id="coursesHeading">ПРОГРАММА MONARX FX</h2>
+      <p class="course-intro" id="coursesIntro">10 учебных модулей. Выбери урок, чтобы открыть его содержание.</p>
+      <div class="course-list" id="courseList"></div>
+      <div class="access-panel">
+        <p id="accessDescription">Демонстрационный режим: нажми кнопку, чтобы открыть все учебные уроки. Это только локальная демонстрация интерфейса.</p>
+        <button class="primary" id="demoAccessButton" type="button">ОТКРЫТЬ ДЕМО-ДОСТУП</button>
+        <div class="access-status" id="accessStatus" aria-live="polite"></div>
+      </div>
+    </section>
 
-    <button id="lessonsButton">
-      ПЕРЕЙТИ К УРОКАМ
-    </button>
-
-    <button class="secondary" id="adminButton">
-      СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ
-    </button>
-    
-<section class="course-section" id="courses">
-  <h2>ПРОГРАММА MONARX FX</h2>
-  <p class="course-intro">
-    10 последовательных уровней. От основ до профессионального понимания рынка.
-  </p>
-
-  <div class="course">
-    <div class="course-number">LEVEL 01</div>
-    <h3>Основы финансовых рынков</h3>
-    <p>Что такое рынок, Forex, валютные пары и основные понятия.</p>
-  </div>
-
-  <div class="course">
-    <div class="course-number">LEVEL 02</div>
-    <h3>Свечи и графики</h3>
-    <p>Японские свечи, таймфреймы и чтение ценового графика.</p>
-  </div>
-
-  <div class="course">
-    <div class="course-number">LEVEL 03</div>
-    <h3>Технический анализ</h3>
-    <p>Тренды, уровни поддержки, сопротивления и структура рынка.</p>
-  </div>
-
-  <div class="course">
-    <div class="course-number">LEVEL 04</div>
-    <h3>Индикаторы</h3>
-    <p>RSI, MACD, VWAP и способы интерпретации их сигналов.</p>
-  </div>
-
-  <div class="course">
-    <div class="course-number">LEVEL 05</div>
-    <h3>Smart Money Concepts</h3>
-    <p>BOS, CHoCH, FVG, Order Blocks и теория ликвидности.</p>
-  </div>
-
-  <div class="course">
-    <div class="course-number">LEVEL 06</div>
-    <h3>Торговые сессии</h3>
-    <p>Азиатская, Лондонская и Нью-Йоркская сессии.</p>
-  </div>
-
-  <div class="course">
-    <div class="course-number">LEVEL 07</div>
-    <h3>Объём и рыночная структура</h3>
-    <p>Объём торгов, импульсы и рыночные движения.</p>
-  </div>
-
-  <div class="course">
-    <div class="course-number">LEVEL 08</div>
-    <h3>Управление рисками</h3>
-    <p>Риск, доходность, просадки и сохранение капитала.</p>
-  </div>
-
-  <div class="course">
-    <div class="course-number">LEVEL 09</div>
-    <h3>Психология и дисциплина</h3>
-    <p>Эмоции, последовательность и анализ собственных решений.</p>
-  </div>
-
-  <div class="course">
-    <div class="course-number">LEVEL 10</div>
-    <h3>Практический анализ</h3>
-    <p>Разбор учебных рыночных ситуаций и итоговый тест.</p>
-  </div>
-</section>
+    <section id="lessonPage" class="page">
+      <button class="back-button" id="backCoursesButton" type="button">← <span id="backCoursesText">К СПИСКУ УРОКОВ</span></button>
+      <article class="lesson-box">
+        <h2 id="lessonTitle"></h2>
+        <div id="lessonContent"></div>
+        <div class="lesson-actions">
+          <button class="secondary" id="previousLessonButton" type="button">ПРЕДЫДУЩИЙ</button>
+          <button class="primary" id="nextLessonButton" type="button">СЛЕДУЮЩИЙ УРОК</button>
+        </div>
+      </article>
+    </section>
   </main>
-<div id="lessonModal" class="lesson-modal">
-  <div class="lesson-content">
-    <button id="closeLesson" class="close-lesson">✕</button>
+  <footer><strong>O'zbek O'zbekov</strong>MONARX FX © 2026</footer>
 
-    <h2 id="lessonTitle">Урок 1</h2>
+  <script>
+    const lessons = [
+      {ru:'Основы финансовых рынков',uz:'Moliyaviy bozorlar asoslari',descRu:'Рынок, Forex, валютные пары и базовые понятия.',descUz:'Bozor, Forex, valyuta juftliklari va asosiy tushunchalar.',bodyRu:[['Что такое финансовый рынок?','Финансовый рынок — это система, где участники обмениваются финансовыми активами. Цена меняется под влиянием спроса, предложения и новостей.'],['Основные термины','Валюта — денежная единица. Валютная пара показывает соотношение двух валют. Котировка — отображение цены одной валюты относительно другой.'],['Важно помнить','Рынок может расти, снижаться или двигаться в диапазоне. Ни один учебный материал не позволяет точно знать будущее движение цены.']],bodyUz:[['Moliyaviy bozor nima?','Moliyaviy bozor — ishtirokchilar moliyaviy aktivlarni ayirboshlaydigan tizim. Narx talab, taklif va yangiliklar ta’sirida o‘zgaradi.'],['Asosiy atamalar','Valyuta — pul birligi. Valyuta juftligi ikki valyuta nisbatini ko‘rsatadi. Kotirovka — bir valyutaning boshqasiga nisbatan narxi.'],['Eslab qoling','Bozor ko‘tarilishi, pasayishi yoki diapazonda harakatlanishi mumkin. Hech qanday o‘quv materiali kelajak narxini aniq aytib bermaydi.']]},
+      {ru:'Свечи и графики',uz:'Shamlar va grafiklar',descRu:'Японские свечи, таймфреймы и чтение графика.',descUz:'Yapon shamları, taymfreym va grafikni o‘qish.',bodyRu:[['Из чего состоит свеча','Свеча показывает цену открытия, закрытия, максимум и минимум за выбранный период. Тело отражает разницу между открытием и закрытием, тени показывают крайние значения.'],['Таймфрейм','Таймфрейм — длительность одной свечи. Например, на часовом графике каждая свеча отображает один час данных.'],['Как читать график','Сначала определи общий контекст, затем изучи последовательность максимумов и минимумов. Не делай вывод по одной свече.']],bodyUz:[['Sham tarkibi','Sham tanlangan davrdagi ochilish, yopilish, eng yuqori va eng past narxni ko‘rsatadi.'],['Taymfreym','Taymfreym — bitta shamning davomiyligi. Masalan, H1 grafikda har bir sham bir soatlik ma’lumotni bildiradi.'],['Grafikni o‘qish','Avval umumiy vaziyatni, keyin maksimum va minimumlar ketma-ketligini o‘rgan. Bitta shamga qarab xulosa qilma.']]},
+      {ru:'Технический анализ',uz:'Texnik tahlil',descRu:'Тренды, поддержка, сопротивление и структура рынка.',descUz:'Trendlar, qo‘llab-quvvatlash, qarshilik va bozor tuzilishi.',bodyRu:[['Тренд','Восходящий тренд обычно формирует повышающиеся максимумы и минимумы. Нисходящий — понижающиеся. Боковое движение называют диапазоном.'],['Поддержка и сопротивление','Это области графика, где цена ранее встречала повышенный интерес покупателей или продавцов. Уровни не являются гарантией реакции.'],['Структура','Изучай последовательность максимумов и минимумов на нескольких масштабах графика.']],bodyUz:[['Trend','O‘suvchi trendda maksimum va minimumlar ko‘tarilib boradi. Pasayuvchi trendda ular pasayadi. Yonlama harakat diapazon deyiladi.'],['Qo‘llab-quvvatlash va qarshilik','Bular narx ilgari xaridorlar yoki sotuvchilar qiziqishi kuchaygan hududlardir. Ular kafolat bermaydi.'],['Tuzilish','Grafikning turli vaqt oralig‘ida maksimum va minimumlar ketma-ketligini o‘rgan.']]},
+      {ru:'Индикаторы',uz:'Indikatorlar',descRu:'RSI, MACD, VWAP и интерпретация данных.',descUz:'RSI, MACD, VWAP va ma’lumotlarni talqin qilish.',bodyRu:[['RSI','Индикатор относительной силы измеряет скорость и величину недавних изменений цены. Его значения не следует трактовать как самостоятельную команду.'],['MACD','MACD сравнивает скользящие средние и помогает изучать импульс. Сигналы могут запаздывать.'],['VWAP','Средневзвешенная по объёму цена показывает среднюю цену с учётом объёма за выбранную сессию.']],bodyUz:[['RSI','Nisbiy kuch indeksi narx o‘zgarishlarining tezligi va miqdorini o‘lchaydi. Uni yakka signal deb qabul qilma.'],['MACD','MACD harakatlanuvchi o‘rtachalarni solishtirib, impulsni o‘rganishga yordam beradi.'],['VWAP','Hajm bo‘yicha o‘rtacha narx tanlangan sessiyadagi narx va hajmni hisobga oladi.']]},
+      {ru:'Smart Money Concepts',uz:'Smart Money Concepts',descRu:'BOS, CHoCH, FVG, Order Blocks и ликвидность.',descUz:'BOS, CHoCH, FVG, Order Blocks va likvidlik.',bodyRu:[['Структурные понятия','BOS обычно используют для обозначения пробоя предыдущей структуры. CHoCH описывает возможное изменение характера движения.'],['FVG и Order Block','FVG — область неэффективности движения цены в рамках определённой методики. Order Block — зона, которую некоторые аналитики выделяют перед сильным движением.'],['Ограничения','Эти термины описывают способы анализа, а не гарантированные закономерности. Разные авторы могут определять их по-разному.']],bodyUz:[['Tuzilma atamalari','BOS avvalgi tuzilmaning buzilishini anglatadi. CHoCH harakat xarakteri o‘zgarishi mumkinligini bildiradi.'],['FVG va Order Block','FVG — narx harakatidagi nomutanosiblik hududi. Order Block — ayrim tahlilchilar kuchli harakatdan oldingi zona deb belgilaydigan hudud.'],['Cheklovlar','Bu atamalar tahlil usullaridir, kafolatlangan qonuniyat emas.']]},
+      {ru:'Торговые сессии',uz:'Savdo sessiyalari',descRu:'Азиатская, Лондонская и Нью-Йоркская сессии.',descUz:'Osiyo, London va Nyu-York sessiyalari.',bodyRu:[['Что такое сессия','Сессией называют период активности финансовых центров. В учебных материалах часто рассматривают азиатский, европейский и американский периоды.'],['Почему активность меняется','Ликвидность и волатильность могут меняться в течение суток из-за времени работы рынков и публикации экономических данных.'],['Практика','Сравнивай периоды на историческом графике и учитывай часовой пояс.']],bodyUz:[['Sessiya nima','Sessiya — moliyaviy markazlar faol bo‘ladigan vaqt oralig‘i.'],['Faollik nega o‘zgaradi','Likvidlik va o‘zgaruvchanlik kun davomida bozor ish vaqti hamda iqtisodiy xabarlar sabab o‘zgarishi mumkin.'],['Amaliyot','Tarixiy grafikda davrlarni solishtir va vaqt mintaqasini hisobga ol.']]},
+      {ru:'Объём и рыночная структура',uz:'Hajm va bozor tuzilishi',descRu:'Объём, импульсы и характер рыночных движений.',descUz:'Hajm, impulslar va bozor harakatlari.',bodyRu:[['Объём','Объём отражает количество сделок или активность за выбранный период. На разных рынках доступные данные об объёме могут отличаться.'],['Импульс','Импульсом называют заметное направленное движение цены. Его оценивают вместе с контекстом и структурой.'],['Сочетание данных','Не делай вывод только по одному показателю. Сравнивай объём, цену и общий контекст.']],bodyUz:[['Hajm','Hajm tanlangan davrdagi bitimlar miqdori yoki faolligini bildiradi. Turli bozorlarda ma’lumotlar farq qilishi mumkin.'],['Impuls','Impuls — narxning sezilarli yo‘nalishli harakati. Uni umumiy vaziyat bilan birga baholash kerak.'],['Ma’lumotlarni birlashtirish','Faqat bitta ko‘rsatkichga tayanma. Hajm, narx va umumiy vaziyatni solishtir.']]},
+      {ru:'Управление рисками',uz:'Risklarni boshqarish',descRu:'Риск, доходность, просадки и сохранение капитала.',descUz:'Risk, daromadlilik, pasayishlar va kapitalni saqlash.',bodyRu:[['Что такое риск','Риск — возможность неблагоприятного результата. В финансовом обучении важно понимать, что стоимость активов может как расти, так и снижаться.'],['Доходность и просадка','Доходность описывает изменение стоимости, а просадка — снижение от предыдущего максимума. Оба показателя рассматривают вместе.'],['Учебный принцип','Сначала изучай понятия на примерах и исторических данных. Не используй деньги, потеря которых может навредить твоим базовым потребностям.']],bodyUz:[['Risk nima','Risk — noqulay natija yuz berishi ehtimoli. Aktivlar qiymati ko‘tarilishi ham, pasayishi ham mumkin.'],['Daromadlilik va pasayish','Daromadlilik qiymat o‘zgarishini, pasayish esa oldingi maksimumdan tushishni ifodalaydi.'],['O‘quv tamoyili','Avval tushunchalarni misollar va tarixiy ma’lumotlarda o‘rgan. Zarur ehtiyojlaringga kerak bo‘lgan mablag‘ni xavfga qo‘yma.']]},
+      {ru:'Психология и дисциплина',uz:'Psixologiya va intizom',descRu:'Эмоции, последовательность и анализ решений.',descUz:'Hissiyotlar, izchillik va qarorlarni tahlil qilish.',bodyRu:[['Эмоции и решения','Страх, спешка и чрезмерная уверенность могут ухудшать качество решений. Полезно делать паузу и проверять факты.'],['Дисциплина','Дисциплина — это последовательное следование заранее установленным учебным правилам, а не попытка постоянно быть правым.'],['Журнал наблюдений','Записывай, что изучал, какие выводы сделал и что оказалось непонятным. Это помогает замечать ошибки мышления.']],bodyUz:[['Hissiyot va qarorlar','Qo‘rquv, shoshilish va ortiqcha ishonch qaror sifatiga ta’sir qilishi mumkin. Tanaffus qilib, faktlarni tekshir.'],['Intizom','Intizom — oldindan belgilangan o‘quv qoidalariga izchil amal qilish.'],['Kuzatuvlar jurnali','Nimani o‘rganganingni, qanday xulosa qilganingni va nima tushunarsiz qolganini yozib bor.']]},
+      {ru:'Практический анализ',uz:'Amaliy tahlil',descRu:'Учебные ситуации, повторение и итоговая проверка знаний.',descUz:'O‘quv vaziyatlari, takrorlash va yakuniy bilim tekshiruvi.',bodyRu:[['Разбор графика','Выбери исторический участок графика и опиши тренд, уровни, свечи и возможные альтернативные объяснения движения.'],['Проверка гипотезы','Отделяй наблюдение от предположения. Записывай, какие данные подтверждают вывод и что могло бы его опровергнуть.'],['Итог','Повтори основные термины всех модулей. Цель курса — понимание принципов, а не получение обещаний дохода.']],bodyUz:[['Grafik tahlili','Tarixiy grafik qismini tanlab, trend, darajalar, shamlar va harakatning boshqa izohlarini yoz.'],['Gipotezani tekshirish','Kuzatuvni taxmindan ajrat. Xulosani qaysi ma’lumot tasdiqlashi yoki rad etishini yoz.'],['Yakun','Barcha modullarning asosiy atamalarini takrorla. Kurs maqsadi — tamoyillarni tushunish, daromad va’dasi emas.']]}
+    ];
 
-    <div id="lessonText">
-      Добро пожаловать в MONARX FX!
-    </div>
-
-    <button id="finishLesson">ЗАВЕРШИТЬ УРОК</button>
-  </div>
-</div>
-  <footer>
-    <strong>Ozbek Ozbekov</strong>
-    MONARX FX © 2026
-  </footer>
-
-
-<script>
-const translations = {
-  ru: {
-    description: "Обучающая платформа MONARX FX",
-    lessons: "ПЕРЕЙТИ К УРОКАМ",
-    admin: "СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ",
-    courses: "Программа обучения",
-    courseNames: [
-      "Основы финансовых рынков",
-      "Свечи и графики",
-      "Технический анализ",
-      "Индикаторы",
-      "Smart Money Concepts",
-      "Торговые сессии",
-      "Объём и рыночная структура",
-      "Управление рисками",
-      "Психология и дисциплина",
-      "Практический анализ"
-    ]
-  },
-  uz: {
-    description: "MONARX FX ta'lim platformasi",
-    lessons: "DARSLARGA O'TISH",
-    admin: "ADMIN BILAN BOG'LANISH",
-    courses: "Ta'lim dasturi",
-    courseNames: [
-      "Moliyaviy bozorlar asoslari",
-      "Shamlar va grafiklar",
-      "Texnik tahlil",
-      "Indikatorlar",
-      "Smart Money Concepts",
-      "Savdo sessiyalari",
-      "Hajm va bozor tuzilishi",
-      "Risklarni boshqarish",
-      "Psixologiya va intizom",
-      "Amaliy tahlil"
-    ]
-  }
-};
-
-let currentLanguage = "ru";
-
-function renderLanguage() {
-  const t = translations[currentLanguage];
-
-  document.getElementById("description").textContent = t.description;
-  document.getElementById("lessonsButton").textContent = t.lessons;
-  document.getElementById("adminButton").textContent = t.admin;
-
-  const languageButton = document.getElementById("languageButton");
-  languageButton.textContent = currentLanguage === "ru" ? "UZ" : "RU";
-
-  document.querySelectorAll(".course").forEach((course, index) => {
-    if (t.courseNames[index]) {
-      const heading = course.querySelector("h3, h2, h4");
-      if (heading) heading.textContent = t.courseNames[index];
+    let language='ru';
+    let demoUnlocked=false;
+    let currentLesson=0;
+    const $=id=>document.getElementById(id);
+    const pages=['homePage','coursesPage','lessonPage'];
+    function showPage(id){pages.forEach(page=>$(page).classList.toggle('active',page===id));window.scrollTo({top:0,behavior:'smooth'});}
+    function renderCourses(){
+      $('courseList').innerHTML='';
+      lessons.forEach((lesson,index)=>{
+        const card=document.createElement('button');card.type='button';card.className='course';card.disabled=!demoUnlocked;
+        const num=document.createElement('span');num.className='course-number';num.textContent=`LEVEL ${String(index+1).padStart(2,'0')}`;
+        const title=document.createElement('strong');title.textContent=lesson[language];
+        const desc=document.createElement('small');desc.textContent=language==='ru'?lesson.descRu:lesson.descUz;
+        card.append(num,title,desc);card.addEventListener('click',()=>openLesson(index));$('courseList').append(card);
+      });
     }
-  });
-}
-
-document.getElementById("languageButton").addEventListener("click", () => {
-  currentLanguage = currentLanguage === "ru" ? "uz" : "ru";
-  renderLanguage();
-});
-
-document.getElementById("lessonsButton").addEventListener("click", () => {
-  document.getElementById("courses").scrollIntoView({
-    behavior: "smooth"
-  });
-});
-
-document.getElementById("adminButton").addEventListener("click", () => {
-  window.open("https://t.me/ozbesum", "_blank");
-});
-
-const lessonModal = document.getElementById("lessonModal");
-const lessonTitle = document.getElementById("lessonTitle");
-const lessonText = document.getElementById("lessonText");
-
-const firstLesson = document.querySelector(".course");
-
-if (firstLesson) {
-  firstLesson.style.cursor = "pointer";
-
-  firstLesson.addEventListener("click", () => {
-    lessonTitle.textContent = currentLanguage === "ru"
-      ? "Урок 1. Основы финансовых рынков"
-      : "1-dars. Moliyaviy bozorlar asoslari";
-
-    lessonText.innerHTML = currentLanguage === "ru"
-      ? `
-        <h3>Что такое финансовый рынок?</h3>
-        <p>Финансовый рынок — это система, в которой участники покупают и продают финансовые активы.</p>
-        <h3>Основные понятия</h3>
-        <p><b>Валюта:</b> денежная единица страны.</p>
-        <p><b>Актив:</b> инструмент, стоимость которого может меняться.</p>
-        <p><b>Цена:</b> стоимость актива в определённый момент.</p>
-        <h3>Главная мысль</h3>
-        <p>Рынок может двигаться вверх, вниз или оставаться в диапазоне. Будущее движение нельзя предсказать с полной точностью.</p>
-      `
-      : `
-        <h3>Moliyaviy bozor nima?</h3>
-        <p>Moliyaviy bozor — bu ishtirokchilar moliyaviy aktivlarni sotib oladigan va sotadigan tizim.</p>
-        <h3>Asosiy tushunchalar</h3>
-        <p><b>Valyuta:</b> mamlakatning pul birligi.</p>
-        <p><b>Aktiv:</b> qiymati o'zgarishi mumkin bo'lgan vosita.</p>
-        <p><b>Narx:</b> aktivning ma'lum vaqtdagi qiymati.</p>
-        <h3>Asosiy fikr</h3>
-        <p>Bozor yuqoriga, pastga yoki yon tomonga harakatlanishi mumkin. Kelajakdagi harakatni to'liq aniqlik bilan oldindan aytib bo'lmaydi.</p>
-      `;
-
-    lessonModal.style.display = "block";
-  });
-}
-
-document.getElementById("closeLesson").addEventListener("click", () => {
-  lessonModal.style.display = "none";
-});
-
-document.getElementById("finishLesson").addEventListener("click", () => {
-  lessonModal.style.display = "none";
-});
-
-lessonModal.addEventListener("click", (event) => {
-  if (event.target === lessonModal) {
-    lessonModal.style.display = "none";
-  }
-});
-
-renderLanguage();
-</script>
-
-
+    function renderLanguage(){
+      const ru=language==='ru';document.documentElement.lang=language;
+      $('languageButton').textContent=ru?'UZ':'RU';
+      $('description').textContent=ru?'Обучающая платформа для изучения финансовых рынков. Начни с основ и изучай материал последовательно.':'Moliyaviy bozorlarni o‘rganish uchun ta’lim platformasi. Asoslardan boshlang va materiallarni ketma-ket o‘rganing.';
+      $('lessonsButton').textContent=ru?'ПЕРЕЙТИ К УРОКАМ':'DARSLARGA O‘TISH';
+      $('adminButton').textContent=ru?'СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ':'ADMIN BILAN BOG‘LANISH';
+      $('homeNote').textContent=ru?'Учебные материалы предназначены для ознакомления. Это не финансовая рекомендация.':'Materiallar tanishish va ta’lim uchun. Bu moliyaviy tavsiya emas.';
+      $('backText').textContent=ru?'НА ГЛАВНУЮ':'BOSH SAHIFAGA';
+      $('backCoursesText').textContent=ru?'К СПИСКУ УРОКОВ':'DARSLAR RO‘YXATIGA';
+      $('coursesHeading').textContent=ru?'ПРОГРАММА MONARX FX':'MONARX FX DASTURI';
+      $('coursesIntro').textContent=ru?'10 учебных модулей. Открой демо-доступ, затем выбери урок.':'10 ta o‘quv moduli. Demo kirishni oching va darsni tanlang.';
+      $('accessDescription').textContent=ru?'Демонстрационный режим: открой все учебные уроки. Это только демонстрация интерфейса, без оплаты и регистрации.':'Demo rejim: barcha darslarni oching. Bu faqat interfeys namoyishi, to‘lov va ro‘yxatdan o‘tish yo‘q.';
+      $('demoAccessButton').textContent=demoUnlocked?(ru?'ДЕМО-ДОСТУП ОТКРЫТ':'DEMO KIRISH OCHILDI'):(ru?'ОТКРЫТЬ ДЕМО-ДОСТУП':'DEMO KIRISHNI OCHISH');
+      $('accessStatus').textContent=demoUnlocked?(ru?'Все 10 уроков доступны в этой демонстрации.':'Ushbu demoda barcha 10 ta dars ochiq.') : '';
+      $('previousLessonButton').textContent=ru?'ПРЕДЫДУЩИЙ':'OLDINGI';
+      $('nextLessonButton').textContent=ru?'СЛЕДУЮЩИЙ УРОК':'KEYINGI DARS';
+      renderCourses();if($('lessonPage').classList.contains('active'))renderLesson();
+    }
+    function openLesson(index){if(!demoUnlocked)return;currentLesson=index;renderLesson();showPage('lessonPage');}
+    function renderLesson(){
+      const lesson=lessons[currentLesson];$('lessonTitle').textContent=`${language==='ru'?'Урок':'Dars'} ${currentLesson+1}. ${lesson[language]}`;
+      const blocks=language==='ru'?lesson.bodyRu:lesson.bodyUz;$('lessonContent').innerHTML='';
+      blocks.forEach(([heading,body])=>{const h=document.createElement('h3');h.textContent=heading;const p=document.createElement('p');p.textContent=body;$('lessonContent').append(h,p);});
+      $('previousLessonButton').disabled=currentLesson===0;$('nextLessonButton').textContent=currentLesson===lessons.length-1?(language==='ru'?'К СПИСКУ УРОКОВ':'DARSLAR RO‘YXATIGA'):(language==='ru'?'СЛЕДУЮЩИЙ УРОК':'KEYINGI DARS');
+    }
+    $('languageButton').addEventListener('click',()=>{language=language==='ru'?'uz':'ru';renderLanguage();});
+    $('lessonsButton').addEventListener('click',()=>showPage('coursesPage'));
+    $('backHomeButton').addEventListener('click',()=>showPage('homePage'));
+    $('backCoursesButton').addEventListener('click',()=>showPage('coursesPage'));
+    $('adminButton').addEventListener('click',()=>window.open('https://t.me/ozbesum','_blank','noopener,noreferrer'));
+    $('demoAccessButton').addEventListener('click',()=>{demoUnlocked=true;renderLanguage();});
+    $('previousLessonButton').addEventListener('click',()=>{if(currentLesson>0){currentLesson--;renderLesson();window.scrollTo({top:0,behavior:'smooth'});}});
+    $('nextLessonButton').addEventListener('click',()=>{if(currentLesson<lessons.length-1){currentLesson++;renderLesson();window.scrollTo({top:0,behavior:'smooth'});}else showPage('coursesPage');});
+    renderLanguage();
+  </script>
 </body>
 </html>
