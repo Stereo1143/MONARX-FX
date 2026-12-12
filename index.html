@@ -294,91 +294,48 @@
     MONARX FX © 2026
   </footer>
 
-  <script>
-   
-let currentLanguage = "ru";
 
+<script>
 const translations = {
   ru: {
-    description: "Обучение, аналитика и развитие. Твой путь к новым знаниям начинается здесь.",
-    lessons: "ПРОГРАММА ОБУЧЕНИЯ",
-    admin: "СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ",
-    title: "ПРОГРАММА MONARX FX",
-    intro: "10 последовательных уровней обучения.",
-    courses: [
-      ["Основы финансовых рынков", "Forex, валютные пары и основные понятия."],
-      ["Свечи и графики", "Японские свечи, таймфреймы и графики."],
-      ["Технический анализ", "Тренды, поддержка и сопротивление."],
-      ["Индикаторы", "RSI, MACD, VWAP и их интерпретация."],
-      ["Smart Money Concepts", "BOS, CHoCH, FVG и Order Blocks."],
-      ["Торговые сессии", "Азиатская, Лондонская и Нью-Йоркская сессии."],
-      ["Объём и структура рынка", "Объём торгов и рыночные движения."],
-      ["Управление рисками", "Риски, просадки и сохранение капитала."],
-      ["Психология и дисциплина", "Эмоции и последовательность решений."],
-      ["Практический анализ", "Учебные ситуации и итоговый тест."]
-    ]
-  },
-
-  uz: {
-    description: "Ta'lim, tahlil va rivojlanish. Yangi bilimlar sari yo'lingiz shu yerdan boshlanadi.",
-    lessons: "TA'LIM DASTURI",
-    admin: "ADMIN BILAN BOG'LANISH",
-    title: "MONARX FX DASTURI",
-    intro: "10 bosqichli ta'lim dasturi.",
-    courses: [
-      ["Moliyaviy bozor asoslari", "Forex, valyuta juftliklari va asosiy tushunchalar."],
-      ["Shamlar va grafiklar", "Yapon shamchalari va vaqt oralig'i."],
-      ["Texnik tahlil", "Trendlar, qo'llab-quvvatlash va qarshilik."],
-      ["Indikatorlar", "RSI, MACD, VWAP va ularning tahlili."],
-      ["Smart Money Concepts", "BOS, CHoCH, FVG va Order Blocks."],
-      ["Savdo sessiyalari", "Osiyo, London va Nyu-York sessiyalari."],
-      ["Hajm va bozor tuzilishi", "Savdo hajmi va bozor harakatlari."],
-      ["Risklarni boshqarish", "Xavflar va kapitalni saqlash."],
-      ["Psixologiya va intizom", "Hissiyotlar va tartibli qarorlar."],
-      ["Amaliy tahlil", "O'quv vaziyatlari va
-let currentLanguage = "ru";
-
-const translations = {
-  ru: {
-    description: "Обучение, аналитика и развитие. Твой путь к новым знаниям начинается здесь.",
+    description: "Обучающая платформа MONARX FX",
     lessons: "ПЕРЕЙТИ К УРОКАМ",
     admin: "СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ",
-    title: "ПРОГРАММА MONARX FX",
-    intro: "10 последовательных уровней обучения.",
-    courses: [
-      ["Основы финансовых рынков", "Forex, валютные пары и основные понятия."],
-      ["Свечи и графики", "Японские свечи, таймфреймы и графики."],
-      ["Технический анализ", "Тренды, поддержка и сопротивление."],
-      ["Индикаторы", "RSI, MACD, VWAP и их интерпретация."],
-      ["Smart Money Concepts", "BOS, CHoCH, FVG и Order Blocks."],
-      ["Торговые сессии", "Азиатская, Лондонская и Нью-Йоркская сессии."],
-      ["Объём и структура рынка", "Объём торгов и рыночные движения."],
-      ["Управление рисками", "Риски, просадки и сохранение капитала."],
-      ["Психология и дисциплина", "Эмоции и последовательность решений."],
-      ["Практический анализ", "Учебные ситуации и итоговый тест."]
+    courses: "Программа обучения",
+    courseNames: [
+      "Основы финансовых рынков",
+      "Свечи и графики",
+      "Технический анализ",
+      "Индикаторы",
+      "Smart Money Concepts",
+      "Торговые сессии",
+      "Объём и рыночная структура",
+      "Управление рисками",
+      "Психология и дисциплина",
+      "Практический анализ"
     ]
   },
-
   uz: {
-    description: "Ta'lim, tahlil va rivojlanish. Yangi bilimlar sari yo'lingiz shu yerdan boshlanadi.",
+    description: "MONARX FX ta'lim platformasi",
     lessons: "DARSLARGA O'TISH",
     admin: "ADMIN BILAN BOG'LANISH",
-    title: "MONARX FX DASTURI",
-    intro: "10 bosqichli ta'lim dasturi.",
-    courses: [
-      ["Moliyaviy bozor asoslari", "Forex, valyuta juftliklari va asosiy tushunchalar."],
-      ["Shamlar va grafiklar", "Yapon shamchalari va vaqt oralig'i."],
-      ["Texnik tahlil", "Trendlar, qo'llab-quvvatlash va qarshilik."],
-      ["Indikatorlar", "RSI, MACD, VWAP va ularning tahlili."],
-      ["Smart Money Concepts", "BOS, CHoCH, FVG va Order Blocks."],
-      ["Savdo sessiyalari", "Osiyo, London va Nyu-York sessiyalari."],
-      ["Hajm va bozor tuzilishi", "Savdo hajmi va bozor harakatlari."],
-      ["Risklarni boshqarish", "Xavflar va kapitalni saqlash."],
-      ["Psixologiya va intizom", "Hissiyotlar va tartibli qarorlar."],
-      ["Amaliy tahlil", "O'quv vaziyatlari va yakuniy test."]
+    courses: "Ta'lim dasturi",
+    courseNames: [
+      "Moliyaviy bozorlar asoslari",
+      "Shamlar va grafiklar",
+      "Texnik tahlil",
+      "Indikatorlar",
+      "Smart Money Concepts",
+      "Savdo sessiyalari",
+      "Hajm va bozor tuzilishi",
+      "Risklarni boshqarish",
+      "Psixologiya va intizom",
+      "Amaliy tahlil"
     ]
   }
 };
+
+let currentLanguage = "ru";
 
 function renderLanguage() {
   const t = translations[currentLanguage];
@@ -387,22 +344,33 @@ function renderLanguage() {
   document.getElementById("lessonsButton").textContent = t.lessons;
   document.getElementById("adminButton").textContent = t.admin;
 
-  document.querySelector(".course-section h2").textContent = t.title;
-  document.querySelector(".course-intro").textContent = t.intro;
+  const languageButton = document.getElementById("languageButton");
+  languageButton.textContent = currentLanguage === "ru" ? "UZ" : "RU";
 
-  document.querySelectorAll(".course").forEach((card, index) => {
-    card.querySelector("h3").textContent = t.courses[index][0];
-    card.querySelector("p").textContent = t.courses[index][1];
+  document.querySelectorAll(".course").forEach((course, index) => {
+    if (t.courseNames[index]) {
+      const heading = course.querySelector("h3, h2, h4");
+      if (heading) heading.textContent = t.courseNames[index];
+    }
   });
-
-  document.getElementById("languageButton").textContent =
-    currentLanguage === "ru" ? "RU / UZ" : "UZ / RU";
 }
 
-document.getElementById("languageButton").onclick = () => {
+document.getElementById("languageButton").addEventListener("click", () => {
   currentLanguage = currentLanguage === "ru" ? "uz" : "ru";
   renderLanguage();
-  const lessonModal = document.getElementById("lessonModal");
+});
+
+document.getElementById("lessonsButton").addEventListener("click", () => {
+  document.getElementById("courses").scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+document.getElementById("adminButton").addEventListener("click", () => {
+  window.open("https://t.me/ozbesum", "_blank");
+});
+
+const lessonModal = document.getElementById("lessonModal");
 const lessonTitle = document.getElementById("lessonTitle");
 const lessonText = document.getElementById("lessonText");
 
@@ -411,54 +379,54 @@ const firstLesson = document.querySelector(".course");
 if (firstLesson) {
   firstLesson.style.cursor = "pointer";
 
-  firstLesson.onclick = () => {
-    lessonTitle.textContent = "Урок 1. Основы финансовых рынков";
+  firstLesson.addEventListener("click", () => {
+    lessonTitle.textContent = currentLanguage === "ru"
+      ? "Урок 1. Основы финансовых рынков"
+      : "1-dars. Moliyaviy bozorlar asoslari";
 
-    lessonText.innerHTML = `
-      <h3>Что такое финансовый рынок?</h3>
-      <p>Финансовый рынок — это система, в которой участники покупают и продают финансовые активы.</p>
-
-      <h3>Основные понятия</h3>
-      <p><b>Валюта:</b> денежная единица страны.</p>
-      <p><b>Актив:</b> инструмент, стоимость которого может меняться.</p>
-      <p><b>Цена:</b> стоимость актива в определённый момент.</p>
-
-      <h3>Главная мысль</h3>
-      <p>Рынок может двигаться вверх, вниз или оставаться в диапазоне. Изучение графиков помогает понять эти движения, но не позволяет точно предсказать будущее.</p>
-    `;
+    lessonText.innerHTML = currentLanguage === "ru"
+      ? `
+        <h3>Что такое финансовый рынок?</h3>
+        <p>Финансовый рынок — это система, в которой участники покупают и продают финансовые активы.</p>
+        <h3>Основные понятия</h3>
+        <p><b>Валюта:</b> денежная единица страны.</p>
+        <p><b>Актив:</b> инструмент, стоимость которого может меняться.</p>
+        <p><b>Цена:</b> стоимость актива в определённый момент.</p>
+        <h3>Главная мысль</h3>
+        <p>Рынок может двигаться вверх, вниз или оставаться в диапазоне. Будущее движение нельзя предсказать с полной точностью.</p>
+      `
+      : `
+        <h3>Moliyaviy bozor nima?</h3>
+        <p>Moliyaviy bozor — bu ishtirokchilar moliyaviy aktivlarni sotib oladigan va sotadigan tizim.</p>
+        <h3>Asosiy tushunchalar</h3>
+        <p><b>Valyuta:</b> mamlakatning pul birligi.</p>
+        <p><b>Aktiv:</b> qiymati o'zgarishi mumkin bo'lgan vosita.</p>
+        <p><b>Narx:</b> aktivning ma'lum vaqtdagi qiymati.</p>
+        <h3>Asosiy fikr</h3>
+        <p>Bozor yuqoriga, pastga yoki yon tomonga harakatlanishi mumkin. Kelajakdagi harakatni to'liq aniqlik bilan oldindan aytib bo'lmaydi.</p>
+      `;
 
     lessonModal.style.display = "block";
-  };
+  });
 }
 
-document.getElementById("closeLesson").onclick = () => {
+document.getElementById("closeLesson").addEventListener("click", () => {
   lessonModal.style.display = "none";
-};
+});
 
-document.getElementById("finishLesson").onclick = () => {
+document.getElementById("finishLesson").addEventListener("click", () => {
   lessonModal.style.display = "none";
-};
+});
 
-lessonModal.onclick = (event) => {
+lessonModal.addEventListener("click", (event) => {
   if (event.target === lessonModal) {
     lessonModal.style.display = "none";
   }
-};
-};
-
-document.getElementById("adminButton").onclick = () => {
-  window.open("https://t.me/ozbesum", "_blank");
-};
-
-document.getElementById("lessonsButton").onclick = () => {
-  document.getElementById("courses").scrollIntoView({
-    behavior: "smooth"
-  });
-};
+});
 
 renderLanguage();
+</script>
 
-  </script>
 
 </body>
 </html>
