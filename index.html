@@ -3,10 +3,10 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d11">
   <title>MONARX FX</title>
-  <meta name="description" content="MONARX FX — обучение и аналитические материалы.">
+
   <style>
     * {
       box-sizing: border-box;
@@ -15,17 +15,17 @@
     }
 
     body {
-      background: #0b0d11;
-      color: #f4f4f4;
-      font-family: Arial, sans-serif;
       min-height: 100vh;
+      background: #0b0d11;
+      color: #fff;
+      font-family: Arial, sans-serif;
       display: flex;
       flex-direction: column;
     }
 
     main {
       width: 90%;
-      max-width: 520px;
+      max-width: 430px;
       margin: auto;
       padding: 70px 0;
       text-align: center;
@@ -34,181 +34,128 @@
     h1 {
       font-size: 38px;
       letter-spacing: 3px;
-      margin-bottom: 12px;
-    }
-
-    h1 span {
-      color: #c6a45c;
+      color: #d6b66f;
     }
 
     .subtitle {
       color: #9297a1;
-      line-height: 1.6;
+      margin-top: 18px;
       margin-bottom: 38px;
-    }
-
-    .panel {
-      background: #13161d;
-      border: 1px solid #252a33;
-      border-radius: 12px;
-      padding: 24px;
-      text-align: left;
-    }
-
-    label {
-      display: block;
-      color: #b9bdc6;
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
-
-    input {
-      width: 100%;
-      padding: 14px;
-      border-radius: 7px;
-      border: 1px solid #303642;
-      background: #0b0d11;
-      color: white;
-      margin-bottom: 14px;
-      outline: none;
+      line-height: 1.6;
+      font-size: 14px;
     }
 
     button {
       width: 100%;
-      padding: 15px;
-      border: none;
+      padding: 16px;
+      margin-top: 12px;
       border-radius: 7px;
-      background: #c6a45c;
+      border: 1px solid #d6b66f;
+      background: #d6b66f;
       color: #111;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
-      margin-top: 10px;
     }
 
     button.secondary {
       background: transparent;
-      border: 1px solid #454b56;
-      color: white;
+      color: #d6b66f;
     }
 
     button:hover {
       opacity: .85;
     }
 
-    #accessPanel {
-      display: none;
-      margin-top: 18px;
-    }
-
-    .note {
-      color: #777e89;
-      font-size: 12px;
-      line-height: 1.5;
-      margin-top: 15px;
-    }
-
-    #status {
-      color: #c6a45c;
-      font-size: 13px;
-      margin-top: 14px;
+    .language {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      background: transparent;
+      border: 1px solid #343434;
+      color: white;
+      width: auto;
+      padding: 9px 14px;
     }
 
     footer {
-      text-align: center;
       padding: 25px;
+      text-align: center;
+      border-top: 1px solid #20242c;
       color: #777e89;
       font-size: 12px;
-      border-top: 1px solid #20242c;
     }
 
     footer strong {
       display: block;
-      color: #c6a45c;
-      font-size: 14px;
+      color: #d6b66f;
       margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: normal;
     }
   </style>
 </head>
 
 <body>
-  <main>
-    <h1>MONARX <span>FX</span></h1>
 
-    <p class="subtitle">
-      Обучение финансовым рынкам.
-      Знания, аналитика и развитие.
+  <button class="language" id="languageButton">RU / UZ</button>
+
+  <main>
+    <h1>MONARX FX</h1>
+
+    <p class="subtitle" id="description">
+      Обучение, аналитика и развитие.
+      Твой путь к новым знаниям начинается здесь.
     </p>
 
-    <section class="panel">
-      <label for="referral">Реферальная ссылка проекта</label>
+    <button id="lessonsButton">
+      ПЕРЕЙТИ К УРОКАМ
+    </button>
 
-      <input
-        type="url"
-        id="referral"
-        placeholder="Вставьте ссылку"
-      >
-
-      <button id="checkButton">
-        ПРОВЕРИТЬ ДОСТУП
-      </button>
-
-      <p class="note">
-        Демонстрационная проверка ссылки.
-        Она не подтверждает регистрацию у брокера.
-      </p>
-
-      <p id="status"></p>
-    </section>
-
-    <section class="panel" id="accessPanel">
-      <button id="indicatorButton">
-        ВЗЯТЬ ИНДИКАТОР
-      </button>
-
-      <button class="secondary" id="lessonsButton">
-        ПЕРЕЙТИ К УРОКАМ
-      </button>
-    </section>
+    <button class="secondary" id="adminButton">
+      СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ
+    </button>
   </main>
 
   <footer>
-    <strong>Ozbek Ozbekov</strong>
+    <strong>O'zbek O'zbekov</strong>
     MONARX FX © 2026
   </footer>
 
   <script>
-    const checkButton = document.getElementById("checkButton");
-    const referral = document.getElementById("referral");
-    const accessPanel = document.getElementById("accessPanel");
-    const status = document.getElementById("status");
+    let currentLanguage = "ru";
 
-    checkButton.addEventListener("click", () => {
-      const value = referral.value.trim();
-
-      try {
-        const url = new URL(value);
-
-        if (url.protocol !== "https:" && url.protocol !== "http:") {
-          throw new Error("Invalid URL");
-        }
-
-        status.textContent =
-          "Ссылка принята для демонстрации. Реальная проверка доступа пока не подключена.";
-
-        accessPanel.style.display = "block";
-      } catch {
-        status.textContent = "Введите корректную ссылку.";
-        accessPanel.style.display = "none";
+    const translations = {
+      ru: {
+        description: "Обучение, аналитика и развитие. Твой путь к новым знаниям начинается здесь.",
+        lessons: "ПЕРЕЙТИ К УРОКАМ",
+        admin: "СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ"
+      },
+      uz: {
+        description: "Ta'lim, tahlil va rivojlanish. Yangi bilimlar sari yo'lingiz shu yerdan boshlanadi.",
+        lessons: "DARSLARGA O'TISH",
+        admin: "ADMIN BILAN BOG'LANISH"
       }
-    });
+    };
 
-    document.getElementById("indicatorButton").onclick = () => {
+    document.getElementById("languageButton").onclick = () => {
+      currentLanguage = currentLanguage === "ru" ? "uz" : "ru";
+
+      const text = translations[currentLanguage];
+
+      document.getElementById("description").textContent = text.description;
+      document.getElementById("lessonsButton").textContent = text.lessons;
+      document.getElementById("adminButton").textContent = text.admin;
+    };
+
+    document.getElementById("adminButton").onclick = () => {
       window.open("https://t.me/ozbesum", "_blank");
     };
 
     document.getElementById("lessonsButton").onclick = () => {
-      status.textContent = "Учебные материалы будут подключены следующим этапом.";
+      alert("Учебные материалы будут добавлены следующим этапом.");
     };
   </script>
+
 </body>
 </html>
