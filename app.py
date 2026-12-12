@@ -72,9 +72,9 @@ async def telegram_webhook(request: Request):
 
     if text.startswith("/start"):
         reply = (
-            "Добро пожаловать в MONARX FX Academy! 🎓\n\n"
-            "Здесь будут учебные материалы по 10 уровням. "
-            "Это образовательный проект, не сервис торговых сигналов.\n\n"
+            "Добро пожаловать в MONARX FX! 🎓\n\n"
+            "Для обучение пишите по телеграму @ozbesum . "
+            "Взять индикатор.\n\n"
             "Команды:\n"
             "/courses — список учебных уровней\n"
             "/help — помощь"
@@ -82,7 +82,7 @@ async def telegram_webhook(request: Request):
         await send_message(chat_id, reply)
     elif text.startswith("/courses"):
         reply = (
-            "📚 MONARX FX Academy: 10 уровней\n\n"
+            "📚 MONARX FX: 10 уроков для новичков\n\n"
             "1. Основы финансовых рынков\n"
             "2. Введение в Forex\n"
             "3. Японские свечи\n"
